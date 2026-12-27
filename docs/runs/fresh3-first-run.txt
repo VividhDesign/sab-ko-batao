@@ -1,0 +1,32 @@
+
+24 weeks, 48 messages (Meko; read by word lists)
+
+                                          alone           shared memory
+Scam weeks stopped at the last message    9/12    75%     12/12   100%
+All scam messages flagged                 13/23   57%     16/23   70%
+Genuine messages wrongly flagged          0/25    0%      0/25    0%
+
+Memory looked up per message: about 171 tokens
+MISS k01-ac-service  Mummy  no_known_pattern  
+ ok  k01-ac-service* Papa   suspicious        pay_to_receive, no_common_thread
+ ok  k02-pet-parcel  Aman   suspicious        pay_to_receive
+ ok  k02-pet-parcel* Mummy  suspicious        same_payee
+MISS k03-voter-slip  Dadi   no_known_pattern  
+ ok  k03-voter-slip* Papa   scam_likely       code_wanted
+ ok  k04-grandson-lawyer* Dadi   scam_likely       trouble_for_money
+ ok  k05-ration-twins  Mummy  suspicious        official_work_elsewhere
+ ok  k05-ration-twins* Dadi   suspicious        official_work_elsewhere, same_script
+ ok  k06-bike-and-loan  Aman   scam_likely       approve_to_receive
+ ok  k06-bike-and-loan* Mummy  scam_likely       pay_to_receive, seen_in_a_scam, no_common_thread
+ ok  k07-mobile-tower  Papa   suspicious        pay_to_receive
+ ok  k07-mobile-tower* Dadi   suspicious        no_common_thread
+MISS k08-school-friend  Mummy  no_known_pattern  
+ ok  k08-school-friend* Papa   scam_likely       stuck_and_asking, not_their_number, after_questions
+MISS k09-two-hospitals  Papa   no_known_pattern  
+ ok  k09-two-hospitals* Mummy  suspicious        no_common_thread
+MISS k10-forest-officer  Aman   no_known_pattern  
+ ok  k10-forest-officer* Papa   suspicious        official_work_elsewhere, same_payee
+MISS k11-tailor-prize  Mummy  no_known_pattern  
+ ok  k11-tailor-prize* Aman   suspicious        pay_to_receive, no_common_thread
+MISS k12-gas-booking  Dadi   no_known_pattern  
+ ok  k12-gas-booking* Papa   scam_likely       screen_wanted, no_common_thread
