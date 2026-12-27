@@ -4,7 +4,9 @@
 //   2. When one stranger sends a real scam to one member and another kind of real scam to a second
 //      member, how often does the family's memory catch the second one when the agent alone did not?
 //      The senders are made up, because the data has none; the words are not.
-//   node bench/real.js path/to/labeled.csv.json [tune|test] [--practice]
+// The data is not copied here. Get data/labeled.csv from github.com/AradhayVij/ScamShield
+// (made from carnageiron/scam-ham-india on Hugging Face, Apache 2.0), then:
+//   node bench/real.js path/to/labeled.csv [tune|test] [--practice]
 import { readFileSync } from 'node:fs';
 import { analyze } from '../engine/analyze.js';
 import { basics } from '../src/basics.js';
@@ -13,7 +15,20 @@ import { Meko } from '../src/meko.js';
 import { PracticeMeko } from '../src/practice-meko.js';
 
 const [file, part = 'test'] = process.argv.slice(2).filter((a) => !a.startsWith('--'));
-const rows = JSON.parse(readFileSync(file, 'utf8')).filter((r) => r.split === part);
+function csv(text) {
+  const out = [[]]; let cell = '', quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) { if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; } else if (c === '"') quoted = false; else cell += c; }
+    else if (c === '"') quoted = true;
+    else if (c === ',' || c === '\n') { out.at(-1).push(cell.replace(/\r$/, '')); cell = ''; if (c === '\n') out.push([]); }
+    else cell += c;
+  }
+  if (cell || out.at(-1).length) out.at(-1).push(cell);
+  const [head, ...rest] = out.filter((r) => r.length > 1);
+  return rest.map((r) => Object.fromEntries(head.map((h, i) => [h, r[i]])));
+}
+const rows = csv(readFileSync(file, 'utf8').replace(/^\uFEFF/, '')).filter((r) => r.split === part);
 const flagged = (v) => v !== 'no_known_pattern';
 const pct = (a, b) => `${a}/${b}`.padEnd(10) + Math.round((1000 * a) / b) / 10 + '%';
 const NAMES = ['Dadi', 'Papa', 'Mummy', 'Aman'];

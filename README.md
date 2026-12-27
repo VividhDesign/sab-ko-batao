@@ -18,6 +18,7 @@ Sab Ko Batao gives every family member an agent, and gives the agents one shared
 | Not their number | "Mummy, it's Aman, on a friend's phone, send 5,000" |
 | Same payee | Two strangers with two stories, and one UPI ID |
 | Same script | The same words from another sender, with another link |
+| No common thread | A stranger spoke to Dadi about a pooja, and now sells Aman crypto signals |
 | Confirmed before | Someone at home already said this one is a scam |
 
 It also has to leave honest people alone. The courier who messages two of you with one story, the plumber, the school and the society treasurer all pass.
@@ -42,7 +43,7 @@ Press **Why?** on any verdict. The answer is read back from Meko and follows the
 
 ```
 message ─► reader ─────► identifiers (code), who they say they are, what they want (word lists or a model)
-        ─► rules ──────► does this message alone match a known scam? (25 patterns, Hindi, English, Hinglish)
+        ─► rules ──────► does this message alone match a known scam? (25 scam scripts, and 14 habits of fraud)
         ─► Meko ───────► what do the other agents know about this number, UPI ID, site, wording?
         ─► decide() ───► verdict with reasons, each naming the earlier decisions it rests on
         ─► Meko ───────► memory for the others, trace for the auditor
@@ -54,7 +55,9 @@ message ─► reader ─────► identifiers (code), who they say they a
 
 ## Results
 
-On 20 scam weeks the rules had never seen, agents working alone warned the family in 4, and agents sharing memory in 9. They wrongly flagged 2 of 41 genuine messages. All messages are made up. Once a family has about 45 messages, Meko's search needs less context than sending the history, and it stays flat: about 1,400 tokens at 125 messages, against 4,000. Everything, including the misses, is in [docs/RESULTS.md](docs/RESULTS.md).
+**On real messages from India, labelled by other people:** when one stranger sent two different scams to two members, an agent alone warned the second one in 14 of 23 cases, and agents sharing memory in **20 of 23**. Alone, an agent catches 43 of 57 real scams and wrongly stops 5 of 475 real personal messages. The senders are paired by us, the words are real, and the rules were written without reading this part.
+
+Our first version caught only 9 of 20 made-up scam weeks. What changed, and which of our own tests not to trust, is written down. Once a family has about 50 messages, Meko's search needs less context than sending the history, and it stays flat: about 1,500 tokens at 125 messages, against 4,000. Everything, including the misses, is in [docs/RESULTS.md](docs/RESULTS.md).
 
 ## Run it
 
@@ -72,7 +75,7 @@ npm start                       # http://127.0.0.1:8788
 For Meko Cloud, set `MEKO_URL` and `MEKO_TOKEN`. To look around without Meko: `node server.js --practice`; the page says that it is not Meko. To let a model read the messages, set `LLM_API_KEY` (Groq by default, or `LLM_BASE_URL` and `LLM_MODEL` for any OpenAI-compatible API).
 
 ```bash
-npm test                        # 14 tests, and 3 more when Meko is running
+npm test                        # 17 tests, and 3 more when Meko is running
 ```
 
 ### Give your own agent a seat in the family

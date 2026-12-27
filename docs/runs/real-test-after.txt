@@ -1,0 +1,11 @@
+789 real messages, test part
+
+                          scripts only        scripts and habits
+Scams flagged             31/57     54.4%     43/57     75.4%
+Adverts flagged           11/257    4.3%      12/257    4.7%
+Personal flagged          5/475     1.1%      5/475     1.1%
+
+One stranger, two members, two unrelated messages: the second one is flagged
+                          alone               shared memory
+Two different scams       14/23     60.9%     20/23     87%
+Two personal messages     0/100     0%        3/100     3%

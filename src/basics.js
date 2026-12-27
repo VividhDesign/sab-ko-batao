@@ -23,7 +23,7 @@ const STUCK = cue('stuck (?:at|in)', 'stranded', '(?:wallet|purse|bag|phone)(?: 
 
 // The same few things nobody honest asks for, whoever is asking.
 const HAND_OVER = cue('(?<!not )(?<!never )(?:share|sharing|send|enter|entering|re-?enter|provide|give|fill)(?: \\S+){0,4} (?:account (?:number|no)|(?:upi |login |atm |card )?pin|otp|cvv|password|card (?:number|details))', '(?:account number|pin|otp|cvv|password|card number) (?:batao|bataiye|bhejo|bhejiye|share karo|share karein)');
-const NOT_SHARE = cue('wi-?fi', 'send you my', '(?:do not|don[’\']?t|never|not to|mat|na) (?:\\S+ ){0,2}(?:share|disclose|bata[\\p{L}]*)');
+const NOT_SHARE = cue('wi-?fi', 'send you my', 'share (?:na|nahi|mat|nahin) \\p{L}+', '(?:do not|don[’\']?t|never|not to|mat|na) (?:\\S+ ){0,2}(?:share|disclose|bata[\\p{L}]*)');
 const HIRING = cue('hiring', 'recruit[\\p{L}]*', 'shortlisted', 'candidate', 'offer letter', 'selection', 'selected', 'interview', 'part ?time', 'work from home', 'data entry', 'telecaller', 'freshers?');
 const PAY_N = cue('pay(?:ing)? (?:just |only |a )?(?:rs\\.? ?|₹ ?|inr ?)\\d[\\d,]*', '(?:rs\\.? ?|₹ ?)\\d[\\d,]*(?: \\p{L}+){0,2} (?:payment|fee|charge)');
 const EASY = cue('earn(?:ing)?(?: \\S+){0,3} \\d[\\d,]*(?:\\S| )*?(?:a|per|every|/) ?(?:day|month|week|hour)', '\\d[\\d,]*(?: ?rs)? ?(?:a|per|every|/) ?(?:day|month|week)', 'roz (?:ke )?\\d+');
@@ -58,7 +58,7 @@ export function basics(text, names = []) {
   if (dues && UPI.test(t)) add('dues_to_a_person', 'suspicious', `It wants ${dues} money on a UPI ID (${t.match(UPI)[0]}). Pay that only in the official app or site.`);
   const secret = !hit(DOOR, t) && !hit(NOT_SHARE, t) && hit(HAND_OVER, t);
   if (secret && !code) add('secret_wanted', 'scam_likely', `It wants "${secret}". A bank never asks for that in a message.`);
-  if (DISGUISED.test(raw)) add('disguised_words', 'suspicious', `Letters and digits are swapped ("${raw.match(DISGUISED)[0]}"), which is done to get past filters.`);
+  if (DISGUISED.test(raw) && (hosts(raw).length || amount >= 100 || hit(cue('bank', 'a/c', 'wallet', 'account', 'loan'), t))) add('disguised_words', 'suspicious', `Letters and digits are swapped ("${raw.match(DISGUISED)[0]}"), which is done to get past filters.`);
   const won = hit(WON, t), credit = hit(CREDIT, t), easy = hit(EASY, t);
   if (won) add('won_something', 'suspicious', `"${won}": nobody wins a draw they never entered.`);
   if (credit && hit(TAKE_OUT, t) && hosts(t).length) add('money_waiting', 'suspicious', `Money is said to be waiting ("${credit}") behind a link.`);

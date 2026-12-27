@@ -142,6 +142,10 @@ test('habits: the way the money or the code is asked for, whatever the story is'
   assert.deepEqual(rules('Property tax is due by 31 March. Pay only at mcdonline.nic.in'), []);
   assert.deepEqual(rules('Your loan is approved, file charge 999'), ['pay_to_receive']);
   assert.deepEqual(rules('Inspector here. Aman was caught with some boys, we can settle it.', ['Aman']), ['trouble_for_money']);
+  assert.deepEqual(rules('Aapka OTP hai 482913. Ye kisi ke saath share na karein.'), []);
+  assert.deepEqual(rules('Send me the wifi password again?'), []);
+  assert.ok(rules('Rs.44,OOO is credited t0 your wallet. Withdraw N0w x1.in/2sk').includes('disguised_words'));
+  assert.deepEqual(rules('You have won Rs 75,000. Share your account number to receive it.'), ['secret_wanted', 'won_something']);
   assert.deepEqual(rules('Term 3 fee of 4,500 is due by 10 January at the school counter'), []);
 });
 
