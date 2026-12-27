@@ -77,7 +77,7 @@ npm start                       # http://127.0.0.1:8788
 For Meko Cloud, set `MEKO_URL` and `MEKO_TOKEN`. To look around without Meko: `node server.js --practice`; the page says that it is not Meko. To let a model read the messages, set `LLM_API_KEY` (Groq by default, or `LLM_BASE_URL` and `LLM_MODEL` for any OpenAI-compatible API).
 
 ```bash
-npm test                        # 17 tests, and 3 more when Meko is running
+npm test                        # 19 tests, and 3 more when Meko is running
 ```
 
 ### Give your own agent a seat in the family
