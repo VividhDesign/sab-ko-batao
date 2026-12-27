@@ -54,7 +54,7 @@ message ─► reader ─────► identifiers (code), who they say they a
 
 ## Results
 
-On 20 scam weeks the rules had never seen, agents working alone warned the family in 4, and agents sharing memory in 9. They wrongly flagged 2 of 41 genuine messages. All messages are made up. Everything, including the misses, is in [docs/RESULTS.md](docs/RESULTS.md).
+On 20 scam weeks the rules had never seen, agents working alone warned the family in 4, and agents sharing memory in 9. They wrongly flagged 2 of 41 genuine messages. All messages are made up. Once a family has about 45 messages, Meko's search needs less context than sending the history, and it stays flat: about 1,400 tokens at 125 messages, against 4,000. Everything, including the misses, is in [docs/RESULTS.md](docs/RESULTS.md).
 
 ## Run it
 
@@ -72,7 +72,7 @@ npm start                       # http://127.0.0.1:8788
 For Meko Cloud, set `MEKO_URL` and `MEKO_TOKEN`. To look around without Meko: `node server.js --practice`; the page says that it is not Meko. To let a model read the messages, set `LLM_API_KEY` (Groq by default, or `LLM_BASE_URL` and `LLM_MODEL` for any OpenAI-compatible API).
 
 ```bash
-npm test                        # 14 tests, no Meko needed
+npm test                        # 14 tests, and 3 more when Meko is running
 ```
 
 ### Give your own agent a seat in the family

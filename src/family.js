@@ -32,9 +32,11 @@ export class Family {
 
   /** Find the family's datapack, or make it, and open one conversation for each member's agent. */
   async open() {
-    const list = await this.meko.call('datapack_list', { query: this.packName, limit: 50 });
+    // Meko wants every call to belong to a conversation, so looking for the datapack has its own.
+    const setup = (await this.meko.call('conversation_create', { agent_id: 'sab-ko-batao', session_id: 'sab-ko-batao/setup', title: 'Finding the family datapack' })).id;
+    const list = await this.meko.call('datapack_list', { query: this.packName, limit: 50, conversation_id: setup });
     const found = (Array.isArray(list) ? list : list.datapacks || []).find((d) => d.datapack_name === this.packName);
-    this.pack = found?.datapack_id || (await this.meko.call('datapack_create', { name: this.packName, description: 'Scam memory shared by one family\'s agents' , agent_id: 'sab-ko-batao' })).datapack_id;
+    this.pack = found?.datapack_id || (await this.meko.call('datapack_create', { name: this.packName, description: 'Scam memory shared by one family\'s agents' , agent_id: 'sab-ko-batao', conversation_id: setup })).datapack_id;
     for (const { name } of this.members) {
       const c = await this.meko.call('conversation_create', { agent_id: this.agent(name), session_id: `${this.packName}/${name}`, title: `${name}'s messages`, datapack_id: this.pack });
       this.conv[name] = c.id;
