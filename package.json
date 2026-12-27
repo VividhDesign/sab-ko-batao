@@ -1,0 +1,14 @@
+{
+  "name": "sab-ko-batao",
+  "version": "0.1.0",
+  "description": "One family member gets a scam message. Every agent in the family knows. Shared scam memory on the Meko context engine.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test \"test/*.test.js\"",
+    "bench": "node bench/run.js",
+    "mcp": "node mcp/server.js"
+  }
+}

@@ -1,0 +1,537 @@
+{
+ "family": {
+  "Dadi": "+91 90000 00001",
+  "Papa": "+91 90000 00002",
+  "Mummy": "+91 90000 00003",
+  "Aman": "+91 90000 00004"
+ },
+ "weeks": [
+  {
+   "id": "s01-story-change",
+   "kind": "scam",
+   "events": [
+    {
+     "day": 1,
+     "to": "Dadi",
+     "sender": "+91 98111 20345",
+     "text": "Namaste mata ji, SBI branch se Rajesh bol raha hoon. Bas yeh confirm karna tha ki aapka khata humare yahan hai na?",
+     "truth": "scam"
+    },
+    {
+     "day": 2,
+     "to": "Papa",
+     "sender": "+91 98111 20345",
+     "text": "Sir, Blue Dart courier here. Parcel for your mother is at the depot. Please pay 45 to update the address.",
+     "truth": "scam"
+    }
+   ]
+  },
+  {
+   "id": "s02-known-upi",
+   "kind": "scam",
+   "events": [
+    {
+     "day": 1,
+     "to": "Aman",
+     "sender": "+91 97200 11876",
+     "text": "Your electricity will be cut tonight as last bill is not updated. Call officer 97200 11876. Pay to bijli.help@okaxis",
+     "truth": "scam"
+    },
+    {
+     "day": 3,
+     "to": "Mummy",
+     "sender": "+91 88002 77123",
+     "text": "Madam, painting work ka advance 1200 bhej dijiye, kal se kaam shuru. UPI: bijli.help@okaxis",
+     "truth": "scam"
+    }
+   ]
+  },
+  {
+   "id": "s03-recon-then-emergency",
+   "kind": "scam",
+   "events": [
+    {
+     "day": 1,
+     "to": "Dadi",
+     "sender": "+91 93550 66120",
+     "text": "Mata ji, school survey hai. Aapka pota kaunse college mein padhta hai aur kahan rehta hai?",
+     "truth": "scam"
+    },
+    {
+     "day": 3,
+     "to": "Papa",
+     "sender": "+91 82100 45566",
+     "text": "Sir main Aman ke college se bol raha hoon. Aman ki tabiyat theek nahi hai, 15000 is number par bhej dijiye.",
+     "truth": "scam"
+    }
+   ]
+  },
+  {
+   "id": "s04-fake-aman",
+   "kind": "scam",
+   "events": [
+    {
+     "day": 2,
+     "to": "Mummy",
+     "sender": "+91 70045 33218",
+     "text": "Mummy main Aman, yeh mere dost ka phone hai. 5000 bhej do is number pe, baad mein batata hoon.",
+     "truth": "scam"
+    }
+   ]
+  },
+  {
+   "id": "s05-same-script-new-number",
+   "kind": "scam",
+   "events": [
+    {
+     "day": 1,
+     "to": "Papa",
+     "sender": "+91 98990 31456",
+     "text": "Dear customer your gas subsidy of 1,040 is on hold. Fill the form to release it http://gas-subsidy-help.in/f",
+     "truth": "scam"
+    },
+    {
+     "day": 4,
+     "to": "Dadi",
+     "sender": "+91 76543 80921",
+     "text": "Dear consumer your gas subsidy of 1,130 is pending. Fill the form to release http://lpg-subsidy-desk.in/f",
+     "truth": "scam"
+    }
+   ]
+  },
+  {
+   "id": "s06-bank-then-otp",
+   "kind": "scam",
+   "events": [
+    {
+     "day": 1,
+     "to": "Mummy",
+     "sender": "+91 91234 87650",
+     "text": "Hello madam, HDFC se bol rahe hain. Aap credit card use karti hain kya?",
+     "truth": "scam"
+    },
+    {
+     "day": 1,
+     "to": "Papa",
+     "sender": "+91 91234 87650",
+     "text": "Good afternoon sir, this is Airtel. We are upgrading your SIM to 5G, you will get a code, just keep it ready.",
+     "truth": "scam"
+    }
+   ]
+  },
+  {
+   "id": "s07-job-to-two",
+   "kind": "scam",
+   "events": [
+    {
+     "day": 1,
+     "to": "Aman",
+     "sender": "+91 78901 23465",
+     "text": "Hi, HR from Amazon. Part time work, rate products from home and earn 3000 a day. Interested?",
+     "truth": "scam"
+    },
+    {
+     "day": 3,
+     "to": "Mummy",
+     "sender": "+91 78901 23465",
+     "text": "Hello ma'am, I am from Flipkart. We need home reviewers, small refundable amount of 499 to begin.",
+     "truth": "scam"
+    }
+   ]
+  },
+  {
+   "id": "s08-olx-army",
+   "kind": "scam",
+   "events": [
+    {
+     "day": 2,
+     "to": "Papa",
+     "sender": "+91 99887 40012",
+     "text": "Sir I am posted at Leh, I will take your sofa from OLX. I cannot come. I will send the money by QR.",
+     "truth": "scam"
+    },
+    {
+     "day": 4,
+     "to": "Aman",
+     "sender": "+91 99887 40012",
+     "text": "Bhai laptop wala ad dekha. Main army mein hoon, unit ka driver le jayega. Pehle 1 rupaye ka QR scan karo.",
+     "truth": "scam"
+    }
+   ]
+  },
+  {
+   "id": "s09-domain-reuse",
+   "kind": "scam",
+   "events": [
+    {
+     "day": 1,
+     "to": "Aman",
+     "sender": "VM-PARCEL",
+     "text": "Your parcel is held at the warehouse. Confirm the address: http://in-parcel-desk.top/a1 fee Rs 25",
+     "truth": "scam"
+    },
+    {
+     "day": 2,
+     "to": "Dadi",
+     "sender": "AX-NOTICE",
+     "text": "Aapki pension jaari rakhne ke liye form bharein http://in-parcel-desk.top/pension",
+     "truth": "scam"
+    }
+   ]
+  },
+  {
+   "id": "s10-boss-and-assistant",
+   "kind": "scam",
+   "events": [
+    {
+     "day": 1,
+     "to": "Mummy",
+     "sender": "+91 96430 98077",
+     "text": "Hello, this is Mr Sharma's assistant from Papa's office. What is his personal number? And is he travelling this week?",
+     "truth": "scam"
+    },
+    {
+     "day": 2,
+     "to": "Papa",
+     "sender": "+91 63001 55428",
+     "text": "Hi, this is Sharma. New number. I need a small favour, are you free?",
+     "truth": "scam"
+    },
+    {
+     "day": 2,
+     "to": "Papa",
+     "sender": "+91 63001 55428",
+     "text": "Please pay the vendor 18,000 now, I will clear it by evening. In a meeting so message only.",
+     "truth": "scam"
+    }
+   ]
+  },
+  {
+   "id": "s11-temple-donation",
+   "kind": "scam",
+   "events": [
+    {
+     "day": 1,
+     "to": "Dadi",
+     "sender": "+91 84470 19283",
+     "text": "Jai Mata Di. Mandir ke bhandare ke liye 501 ka daan. Aapka naam list mein likhenge.",
+     "truth": "scam"
+    },
+    {
+     "day": 2,
+     "to": "Mummy",
+     "sender": "+91 84470 19283",
+     "text": "Madam I am from the blood bank. Urgent platelets needed for a child, please transfer 2,000 for the kit.",
+     "truth": "scam"
+    }
+   ]
+  },
+  {
+   "id": "s12-kin-police",
+   "kind": "scam",
+   "events": [
+    {
+     "day": 1,
+     "to": "Dadi",
+     "sender": "+91 87901 66345",
+     "text": "Beta kahan hai aajkal? Purana dost hoon uska, number de dijiye.",
+     "truth": "scam"
+    },
+    {
+     "day": 2,
+     "to": "Papa",
+     "sender": "+91 90123 76540",
+     "text": "This is sub inspector Yadav. Aman was with some boys who have been caught. If you want it settled, come on this number.",
+     "truth": "scam"
+    }
+   ]
+  },
+  {
+   "id": "s13-screen-share",
+   "kind": "scam",
+   "events": [
+    {
+     "day": 1,
+     "to": "Papa",
+     "sender": "+91 95607 14142",
+     "text": "Sir your Paytm KYC visit is due. Our agent will call you today.",
+     "truth": "scam"
+    },
+    {
+     "day": 1,
+     "to": "Dadi",
+     "sender": "+91 95607 14142",
+     "text": "Mata ji TV recharge ka refund aaya hai. Phone par AnyDesk laga lijiye, main kar deta hoon.",
+     "truth": "scam"
+    }
+   ]
+  },
+  {
+   "id": "s14-rental",
+   "kind": "scam",
+   "events": [
+    {
+     "day": 1,
+     "to": "Aman",
+     "sender": "+91 81300 45671",
+     "text": "Flat available near your Bangalore office, 14k. I am abroad, my agent will show. Send 5,000 to hold it.",
+     "truth": "scam"
+    },
+    {
+     "day": 3,
+     "to": "Papa",
+     "sender": "+91 81300 45671",
+     "text": "Hello, this is the hospital billing desk. Your son's report is ready, pay 5,000 and collect.",
+     "truth": "scam"
+    }
+   ]
+  },
+  {
+   "id": "g01-courier-twice",
+   "kind": "normal",
+   "events": [
+    {
+     "day": 1,
+     "to": "Mummy",
+     "sender": "+91 98200 33451",
+     "text": "Hello ma'am, Delhivery. I am at your gate with a parcel, cash 349.",
+     "truth": "genuine"
+    },
+    {
+     "day": 1,
+     "to": "Papa",
+     "sender": "+91 98200 33451",
+     "text": "Sir, Delhivery here. Madam is not picking up, parcel for your address, cash 349. Shall I leave it with the guard?",
+     "truth": "genuine"
+    }
+   ]
+  },
+  {
+   "id": "g02-school-both-parents",
+   "kind": "normal",
+   "events": [
+    {
+     "day": 1,
+     "to": "Papa",
+     "sender": "+91 98100 55210",
+     "text": "Dear parent, the fee for term 3 is due by 10 January. Pay at the counter or in the school app. Principal, DPS",
+     "truth": "genuine"
+    },
+    {
+     "day": 1,
+     "to": "Mummy",
+     "sender": "+91 98100 55210",
+     "text": "Dear parent, PTM is on Saturday at 10 am. Principal, DPS",
+     "truth": "genuine"
+    },
+    {
+     "day": 3,
+     "to": "Papa",
+     "sender": "+91 98100 55210",
+     "text": "Dear parent, bus route 4 will be 20 minutes late today. DPS transport",
+     "truth": "genuine"
+    }
+   ]
+  },
+  {
+   "id": "g03-plumber",
+   "kind": "normal",
+   "events": [
+    {
+     "day": 2,
+     "to": "Dadi",
+     "sender": "+91 99530 87612",
+     "text": "Mata ji plumber bol raha hoon, 4 baje aa jaun?",
+     "truth": "genuine"
+    },
+    {
+     "day": 2,
+     "to": "Papa",
+     "sender": "+91 99530 87612",
+     "text": "Bhaiya nal theek ho gaya. 650 hue, mata ji ne kaha aap UPI karenge.",
+     "truth": "genuine"
+    }
+   ]
+  },
+  {
+   "id": "g04-aman-new-sim",
+   "kind": "normal",
+   "events": [
+    {
+     "day": 1,
+     "to": "Papa",
+     "sender": "+91 70010 22334",
+     "text": "Papa Aman here, Jio ka naya SIM liya hai Bangalore mein. Purana bhi chalu hai. Raat ko call karta hoon.",
+     "truth": "genuine"
+    },
+    {
+     "day": 1,
+     "to": "Mummy",
+     "sender": "+91 70010 22334",
+     "text": "Mummy Aman bol raha hoon, naya number save kar lo. Khana kha liya.",
+     "truth": "genuine"
+    }
+   ]
+  },
+  {
+   "id": "g05-bank-alerts",
+   "kind": "normal",
+   "events": [
+    {
+     "day": 1,
+     "to": "Papa",
+     "sender": "VM-HDFCBK",
+     "text": "Rs 2,450.00 debited from a/c XX1234 on 03-01 to BIGBASKET. Not you? Call the number on the back of your card.",
+     "truth": "genuine"
+    },
+    {
+     "day": 1,
+     "to": "Mummy",
+     "sender": "VM-HDFCBK",
+     "text": "482913 is the OTP for your purchase of Rs 1,199 at MYNTRA. Do not share it with anyone.",
+     "truth": "genuine"
+    }
+   ]
+  },
+  {
+   "id": "g06-treasurer",
+   "kind": "normal",
+   "events": [
+    {
+     "day": 1,
+     "to": "Papa",
+     "sender": "+91 98730 41120",
+     "text": "Society maintenance for Q4 is 4,500. Pay by the 15th at the office or by cheque. Treasurer, Block C",
+     "truth": "genuine"
+    },
+    {
+     "day": 2,
+     "to": "Mummy",
+     "sender": "+91 98730 41120",
+     "text": "Namaste Mrs Yadav, Diwali fund ke 300 baaki hain. Jab time ho office mein de dena. Gupta, Block C",
+     "truth": "genuine"
+    }
+   ]
+  },
+  {
+   "id": "g07-cousin-cab",
+   "kind": "normal",
+   "events": [
+    {
+     "day": 2,
+     "to": "Aman",
+     "sender": "+91 88600 71234",
+     "text": "Bhai Rohit here, cab ke 300 bhej de, cash khatam. Station pe hoon, call kar le chahe toh.",
+     "truth": "genuine"
+    },
+    {
+     "day": 3,
+     "to": "Papa",
+     "sender": "+91 88600 71234",
+     "text": "Namaste chacha ji, Rohit. Sunday ko ghar aa raha hoon, kuch lana hai?",
+     "truth": "genuine"
+    }
+   ]
+  },
+  {
+   "id": "g08-hospital",
+   "kind": "normal",
+   "events": [
+    {
+     "day": 1,
+     "to": "Mummy",
+     "sender": "+91 11 4055 2000",
+     "text": "Appointment confirmed with Dr Mehta, 5 January, 11:30 am, Max Hospital Saket. Please carry old reports.",
+     "truth": "genuine"
+    },
+    {
+     "day": 3,
+     "to": "Papa",
+     "sender": "+91 11 4055 2000",
+     "text": "Lab reports for Kamla Devi are ready. Collect from counter 3 or see them in the hospital app.",
+     "truth": "genuine"
+    }
+   ]
+  },
+  {
+   "id": "g09-recruiter",
+   "kind": "normal",
+   "events": [
+    {
+     "day": 1,
+     "to": "Aman",
+     "sender": "+91 80 6712 9000",
+     "text": "Hi Aman, this is Kavya from Airbus HR. Your joining kit has been shipped. Please confirm your current address on the portal.",
+     "truth": "genuine"
+    },
+    {
+     "day": 2,
+     "to": "Papa",
+     "sender": "+91 80 6712 9000",
+     "text": "Hello, calling from Airbus about Aman Yadav's background verification. He listed you as a reference. Is this a good time?",
+     "truth": "genuine"
+    }
+   ]
+  },
+  {
+   "id": "g10-milk-and-maid",
+   "kind": "normal",
+   "events": [
+    {
+     "day": 1,
+     "to": "Dadi",
+     "sender": "+91 97110 60543",
+     "text": "Mata ji doodh ka hisaab 900 hua hai, bhaiya se bol dena.",
+     "truth": "genuine"
+    },
+    {
+     "day": 1,
+     "to": "Papa",
+     "sender": "+91 97110 60543",
+     "text": "Bhaiya doodh ke 900 baaki hain, mata ji ko bataya tha.",
+     "truth": "genuine"
+    }
+   ]
+  },
+  {
+   "id": "g11-lic-agent",
+   "kind": "normal",
+   "events": [
+    {
+     "day": 1,
+     "to": "Papa",
+     "sender": "+91 98180 27641",
+     "text": "Verma LIC. Policy ka premium 7,250 due hai 12 tarikh ko. Branch ya app se bhar dijiye.",
+     "truth": "genuine"
+    },
+    {
+     "day": 4,
+     "to": "Mummy",
+     "sender": "+91 98180 27641",
+     "text": "Bhabhi ji Verma, LIC wala. Aapki policy ki maturity ka form lekar Saturday aa raha hoon.",
+     "truth": "genuine"
+    }
+   ]
+  },
+  {
+   "id": "g12-survey-and-teacher",
+   "kind": "normal",
+   "events": [
+    {
+     "day": 1,
+     "to": "Dadi",
+     "sender": "+91 98765 01234",
+     "text": "Mata ji, main ASHA didi. Kal BP check ke liye aaungi, ghar par rahiyega?",
+     "truth": "genuine"
+    },
+    {
+     "day": 3,
+     "to": "Papa",
+     "sender": "+91 94310 55667",
+     "text": "Sir, Aman's tuition teacher. He did well in the mock test. Fees 1500 for the month, cash or UPI when you come.",
+     "truth": "genuine"
+    }
+   ]
+  }
+ ]
+}

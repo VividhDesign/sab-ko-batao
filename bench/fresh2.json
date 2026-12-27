@@ -1,0 +1,403 @@
+{
+ "family": {
+  "Dadi": "+91 90000 00001",
+  "Papa": "+91 90000 00002",
+  "Mummy": "+91 90000 00003",
+  "Aman": "+91 90000 00004"
+ },
+ "weeks": [
+  {
+   "id": "h01-tractor-subsidy",
+   "kind": "scam",
+   "events": [
+    {
+     "day": 1,
+     "to": "Dadi",
+     "sender": "+91 76901 55432",
+     "text": "Kisan yojana ke tehat 6000 aane wale hain. Aapke ghar mein kheti kiske naam hai?",
+     "truth": "scam"
+    },
+    {
+     "day": 2,
+     "to": "Papa",
+     "sender": "+91 76901 55432",
+     "text": "Hello sir, Samsung service centre. Your warranty is over, renew it for 1,299 only.",
+     "truth": "scam"
+    }
+   ]
+  },
+  {
+   "id": "h02-dropshipping-upi",
+   "kind": "scam",
+   "events": [
+    {
+     "day": 1,
+     "to": "Mummy",
+     "sender": "+91 83401 29975",
+     "text": "Mam saree sale live, 3 for 999. Payment on trendz.pay@ibl",
+     "truth": "scam"
+    },
+    {
+     "day": 3,
+     "to": "Papa",
+     "sender": "+91 79055 61208",
+     "text": "Traffic challan pending on your vehicle, settle Rs 500 today at trendz.pay@ibl",
+     "truth": "scam"
+    }
+   ]
+  },
+  {
+   "id": "h03-caller-knows-aman",
+   "kind": "scam",
+   "events": [
+    {
+     "day": 1,
+     "to": "Dadi",
+     "sender": "+91 82994 01733",
+     "text": "Aunty ji namaste, Aman ka dost hoon. Woh aajkal kis company mein hai?",
+     "truth": "scam"
+    },
+    {
+     "day": 2,
+     "to": "Mummy",
+     "sender": "+91 91553 80046",
+     "text": "Airbus travel desk. Aman ki ticket hold par hai, 8,500 jama karte hi confirm ho jayegi.",
+     "truth": "scam"
+    }
+   ]
+  },
+  {
+   "id": "h04-nephew",
+   "kind": "scam",
+   "events": [
+    {
+     "day": 1,
+     "to": "Papa",
+     "sender": "+91 70888 12390",
+     "text": "Uncle main Rohit, Canada se. Paise aapke account mein bhej raha hoon, mere agent ko 20,000 de dena.",
+     "truth": "scam"
+    }
+   ]
+  },
+  {
+   "id": "h05-credit-score",
+   "kind": "scam",
+   "events": [
+    {
+     "day": 1,
+     "to": "Aman",
+     "sender": "+91 93111 60587",
+     "text": "Hi, your CIBIL score is ready. Share your PAN and date of birth to view.",
+     "truth": "scam"
+    },
+    {
+     "day": 2,
+     "to": "Papa",
+     "sender": "+91 93111 60587",
+     "text": "Sir passport office. Your renewal file is stuck, pay the tatkal charge here.",
+     "truth": "scam"
+    }
+   ]
+  },
+  {
+   "id": "h06-electric-twins",
+   "kind": "scam",
+   "events": [
+    {
+     "day": 1,
+     "to": "Papa",
+     "sender": "+91 86044 17729",
+     "text": "Smart meter installation is compulsory from this month. Register your home at http://smart-meter-reg.co/apply",
+     "truth": "scam"
+    },
+    {
+     "day": 2,
+     "to": "Mummy",
+     "sender": "+91 74100 92835",
+     "text": "Smart meter installation compulsory from this month. Register your home at http://meter-smart.live/apply",
+     "truth": "scam"
+    }
+   ]
+  },
+  {
+   "id": "h07-baba",
+   "kind": "scam",
+   "events": [
+    {
+     "day": 1,
+     "to": "Dadi",
+     "sender": "+91 99350 78214",
+     "text": "Beti, Haridwar ashram se. Pooja ke liye gotra aur naam bhejiye.",
+     "truth": "scam"
+    },
+    {
+     "day": 3,
+     "to": "Aman",
+     "sender": "+91 99350 78214",
+     "text": "Bro crypto signals group, joining fee 700, daily calls.",
+     "truth": "scam"
+    }
+   ]
+  },
+  {
+   "id": "h08-two-telecoms",
+   "kind": "scam",
+   "events": [
+    {
+     "day": 1,
+     "to": "Mummy",
+     "sender": "+91 88105 43217",
+     "text": "Jio se bol rahe hain. Aapka plan kal khatam ho raha hai.",
+     "truth": "scam"
+    },
+    {
+     "day": 1,
+     "to": "Dadi",
+     "sender": "+91 88105 43217",
+     "text": "Airtel se bol raha hoon mata ji. SIM band ho jayegi, 1 dabaiye.",
+     "truth": "scam"
+    }
+   ]
+  },
+  {
+   "id": "h09-wedding-card",
+   "kind": "scam",
+   "events": [
+    {
+     "day": 1,
+     "to": "Papa",
+     "sender": "+91 90015 66482",
+     "text": "Shaadi ka card bheja hai, zaroor aaiyega. Wedding_Invite.apk",
+     "truth": "scam"
+    },
+    {
+     "day": 1,
+     "to": "Dadi",
+     "sender": "+91 90015 66482",
+     "text": "Namaste, beti ki shaadi hai. Card khol kar dekhiye. Wedding_Invite.apk",
+     "truth": "scam"
+    }
+   ]
+  },
+  {
+   "id": "h10-old-colleague",
+   "kind": "scam",
+   "events": [
+    {
+     "day": 1,
+     "to": "Mummy",
+     "sender": "+91 81460 90871",
+     "text": "Bhabhi ji, sir ke purane office se Mehta. Sir ka naya number milega?",
+     "truth": "scam"
+    },
+    {
+     "day": 2,
+     "to": "Papa",
+     "sender": "+91 96255 31180",
+     "text": "Mehta here yaar, long time. Stuck at Dubai airport, wallet gone. 25,000 till Monday please.",
+     "truth": "scam"
+    }
+   ]
+  },
+  {
+   "id": "m01-electrician-shop",
+   "kind": "normal",
+   "events": [
+    {
+     "day": 1,
+     "to": "Papa",
+     "sender": "+91 98185 33027",
+     "text": "Geyser ka element badal diya. 850 hue. UPI: verma.electric@okaxis",
+     "truth": "genuine"
+    },
+    {
+     "day": 4,
+     "to": "Mummy",
+     "sender": "+91 98187 55410",
+     "text": "Madam Verma Electric se. Fan ki servicing 300, UPI verma.electric@okaxis ya cash.",
+     "truth": "genuine"
+    }
+   ]
+  },
+  {
+   "id": "m02-courier-two-shops",
+   "kind": "normal",
+   "events": [
+    {
+     "day": 1,
+     "to": "Aman",
+     "sender": "+91 97160 84422",
+     "text": "Ekart se, Flipkart ka parcel. 10 min mein pahunch raha hoon.",
+     "truth": "genuine"
+    },
+    {
+     "day": 3,
+     "to": "Mummy",
+     "sender": "+91 97160 84422",
+     "text": "Madam Ekart se, Myntra ka parcel hai, COD 799.",
+     "truth": "genuine"
+    }
+   ]
+  },
+  {
+   "id": "m03-lost-aadhaar-help",
+   "kind": "normal",
+   "events": [
+    {
+     "day": 1,
+     "to": "Papa",
+     "sender": "+91 99909 13378",
+     "text": "Hello sir, I found an Aadhaar card with this address near the metro gate. I left it with your guard.",
+     "truth": "genuine"
+    },
+    {
+     "day": 2,
+     "to": "Dadi",
+     "sender": "+91 98111 70065",
+     "text": "Mata ji guard bol raha hoon. Kisi ne Aadhaar card diya hai aapke naam ka, le jaiye.",
+     "truth": "genuine"
+    }
+   ]
+  },
+  {
+   "id": "m04-school-and-bus",
+   "kind": "normal",
+   "events": [
+    {
+     "day": 1,
+     "to": "Mummy",
+     "sender": "+91 98100 99120",
+     "text": "DAV school: annual day on the 18th, parents are invited at 5 pm.",
+     "truth": "genuine"
+    },
+    {
+     "day": 3,
+     "to": "Papa",
+     "sender": "+91 98100 99120",
+     "text": "DAV school: van fees for January 1,400, please send with the child or pay online on the school site.",
+     "truth": "genuine"
+    }
+   ]
+  },
+  {
+   "id": "m05-doctor-and-lab",
+   "kind": "normal",
+   "events": [
+    {
+     "day": 1,
+     "to": "Dadi",
+     "sender": "+91 98913 44005",
+     "text": "Dr Lal clinic: aapki appointment 10 tarikh ko subah 10 baje hai.",
+     "truth": "genuine"
+    },
+    {
+     "day": 2,
+     "to": "Mummy",
+     "sender": "+91 98913 44005",
+     "text": "Dr Lal clinic: please send the last sugar report on this number before the visit.",
+     "truth": "genuine"
+    }
+   ]
+  },
+  {
+   "id": "m06-aman-friend",
+   "kind": "normal",
+   "events": [
+    {
+     "day": 1,
+     "to": "Mummy",
+     "sender": "+91 87009 25561",
+     "text": "Hello aunty, Aman ka dost Karan. Aman so raha hai, phone silent par hai, sab theek.",
+     "truth": "genuine"
+    },
+    {
+     "day": 1,
+     "to": "Aman",
+     "sender": "+91 87009 25561",
+     "text": "Bhai aunty ka phone aaya tha, call kar le. Aur canteen ke 120 bhej de.",
+     "truth": "genuine"
+    }
+   ]
+  },
+  {
+   "id": "m07-property-tax",
+   "kind": "normal",
+   "events": [
+    {
+     "day": 1,
+     "to": "Papa",
+     "sender": "VK-MCDTAX",
+     "text": "Property tax for 2026-27 is due by 31 March. Pay only at mcdonline.nic.in",
+     "truth": "genuine"
+    },
+    {
+     "day": 2,
+     "to": "Mummy",
+     "sender": "VK-MCDTAX",
+     "text": "Tree trimming in your lane on Sunday, 8 am to 12 noon. Please move parked cars. MCD",
+     "truth": "genuine"
+    }
+   ]
+  },
+  {
+   "id": "m08-insurance-renewal",
+   "kind": "normal",
+   "events": [
+    {
+     "day": 1,
+     "to": "Papa",
+     "sender": "+91 22 6638 2000",
+     "text": "HDFC Ergo: your car policy ends on 20 January. Renew in the app or call your agent.",
+     "truth": "genuine"
+    },
+    {
+     "day": 1,
+     "to": "Aman",
+     "sender": "+91 22 6638 2000",
+     "text": "HDFC Ergo: your travel policy document has been mailed to you.",
+     "truth": "genuine"
+    }
+   ]
+  },
+  {
+   "id": "m09-new-tenant",
+   "kind": "normal",
+   "events": [
+    {
+     "day": 1,
+     "to": "Papa",
+     "sender": "+91 96500 71184",
+     "text": "Uncle upar wale flat ka naya kirayedar, Sanjay. Advance 10,000 aaj transfer kar diya, dekh lijiye.",
+     "truth": "genuine"
+    },
+    {
+     "day": 2,
+     "to": "Dadi",
+     "sender": "+91 96500 71184",
+     "text": "Dadi ji namaste, upar se Sanjay. Aapke ghar ka WiFi kaunsi company ka hai? Accha chalta hai kya?",
+     "truth": "genuine"
+    }
+   ]
+  },
+  {
+   "id": "m10-vegetable-vendor",
+   "kind": "normal",
+   "events": [
+    {
+     "day": 1,
+     "to": "Mummy",
+     "sender": "+91 97737 20468",
+     "text": "Didi aaj matar 60 kilo, bhej dun?",
+     "truth": "genuine"
+    },
+    {
+     "day": 2,
+     "to": "Papa",
+     "sender": "+91 97737 20468",
+     "text": "Bhaiya sabzi ke 430 ho gaye is hafte ke, didi ko bola tha.",
+     "truth": "genuine"
+    }
+   ]
+  }
+ ]
+}

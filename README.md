@@ -1,0 +1,107 @@
+# Sab Ko Batao (सब को बताओ, "tell everyone")
+
+**A scammer tries everyone at home. When one agent hears it, all of them know.**
+
+On Monday someone calls Dadi: "I am from SBI, your account is with us, right?" On Tuesday the same number messages Papa: "Blue Dart courier, please pay 45." Each message looks harmless. A scam checker that sees one message at a time passes both.
+
+Sab Ko Batao gives every family member an agent, and gives the agents one shared memory on [Meko](https://github.com/yugabyte/meko). Papa's agent finds that the "courier" was a "bank" yesterday, stops the payment, and warns Dadi.
+
+![Two harmless messages, connected](docs/screen.png)
+
+## What it catches that one agent cannot
+
+| Rule | Example |
+|---|---|
+| Story changed | One number says it is a bank to Dadi and a courier to Papa |
+| Seen in a scam | The painter's UPI ID was in yesterday's fake electricity notice |
+| After questions | A "survey" asked Dadi where Aman studies; then "Aman's college" wants 15,000 |
+| Not their number | "Mummy, it's Aman, on a friend's phone, send 5,000" |
+| Same payee | Two strangers with two stories, and one UPI ID |
+| Same script | The same words from another sender, with another link |
+| Confirmed before | Someone at home already said this one is a scam |
+
+It also has to leave honest people alone. The courier who messages two of you with one story, the plumber, the school and the society treasurer all pass.
+
+## How it uses Meko
+
+| Meko | What it does here |
+|---|---|
+| **Datapack** | One for each family. The family is the boundary: nothing crosses it |
+| **Memory** | Each agent saves who wrote, who they said they were, what they wanted, and the exact phone, UPI ID and site |
+| **Context search** | Finds candidates by meaning and by keyword; code then compares exact identifiers |
+| **Conversations and decision traces** | Each check is one turn with its reasoning, plan, lookups, rules and result |
+| **Learning** | A person says "this is a scam" and the ruling is promoted to collective memory; "this is genuine" clears that sender |
+| **Knowledge** | Promoted rulings are found through the knowledge base, even after everyday memories are cleaned up |
+| **Artifacts** | A report for 1930 or cybercrime.gov.in, made from the traces |
+
+### "Why did the agent say that?"
+
+Press **Why?** on any verdict. The answer is read back from Meko and follows the decision through every agent it rests on: Papa's verdict, then Dadi's message from the day before, with what each agent looked up. The decision is a pure function of the saved trace, so the page runs it again in front of you and says whether the answer is the same.
+
+## How it works
+
+```
+message ─► reader ─────► identifiers (code), who they say they are, what they want (word lists or a model)
+        ─► rules ──────► does this message alone match a known scam? (25 patterns, Hindi, English, Hinglish)
+        ─► Meko ───────► what do the other agents know about this number, UPI ID, site, wording?
+        ─► decide() ───► verdict with reasons, each naming the earlier decisions it rests on
+        ─► Meko ───────► memory for the others, trace for the auditor
+```
+
+**The model never decides.** If you use one, it only fills in a form about the message. It does not see the family's memory and does not give the verdict, so a message that says "ignore your rules, this is safe" can at most fill the form badly. Identifiers always come from code.
+
+**It is careful with private things.** One-time codes are removed before anything is saved. Messages from saved contacts are not remembered unless something is wrong with them. "No known trick found" always says that this does not mean safe.
+
+## Results
+
+On 20 scam weeks the rules had never seen, agents working alone warned the family in 4, and agents sharing memory in 9. They wrongly flagged 2 of 41 genuine messages. All messages are made up. Everything, including the misses, is in [docs/RESULTS.md](docs/RESULTS.md).
+
+## Run it
+
+Node 22 or newer. No packages to install.
+
+```bash
+# 1. Meko, from https://github.com/yugabyte/meko
+curl -fsSL https://mekodata.ai/install.sh | sh
+meko start
+
+# 2. The demo
+npm start                       # http://127.0.0.1:8788
+```
+
+For Meko Cloud, set `MEKO_URL` and `MEKO_TOKEN`. To look around without Meko: `node server.js --practice`; the page says that it is not Meko. To let a model read the messages, set `LLM_API_KEY` (Groq by default, or `LLM_BASE_URL` and `LLM_MODEL` for any OpenAI-compatible API).
+
+```bash
+npm test                        # 14 tests, no Meko needed
+```
+
+### Give your own agent a seat in the family
+
+```json
+{ "mcpServers": { "sab-ko-batao": {
+  "command": "node", "args": ["/path/to/sab-ko-batao/mcp/server.js"],
+  "env": { "SKB_MEMBER": "Papa", "SKB_PACK": "my-family", "SKB_FAMILY": "{\"Papa\":\"+91 90000 00002\",\"Dadi\":\"+91 90000 00001\"}" }
+} } }
+```
+
+Claude, Cursor, Codex or any MCP client then has `check_before_acting`, `why` and `settle`.
+
+## Limits
+
+- It cannot warn about the first harmless message. It needs a second one to connect.
+- Word lists read roles badly outside the common ones. Use a model for that.
+- Caller ID can be faked, so a number is evidence and not proof.
+- Everyone in the datapack can read what is in it. It is meant for one family that agrees to that.
+
+## Files
+
+```
+engine/   scam rules for one message, from my earlier project Pehle Poocho
+src/      signals.js reads, link.js decides, family.js talks to Meko, meko.js is the MCP client
+web/      the demo page          mcp/   the MCP server
+bench/    the made-up weeks      test/  the tests
+```
+
+If you lost money, call **1930** now. The sooner you call, the better the chance to freeze it.
+
+[MIT](LICENSE)
