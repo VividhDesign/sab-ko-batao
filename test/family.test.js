@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { Family, redact, rulingFromText } from '../src/family.js';
+import { basics } from '../src/basics.js';
 import { PracticeMeko } from '../src/practice-meko.js';
 import { identifiers, phoneId, readMessage, storyChanged } from '../src/signals.js';
 import { ModelReader, parseForm } from '../src/reader.js';
@@ -130,5 +131,31 @@ test('made-up weeks: no genuine message is flagged, and shared memory beats work
       else if (i === w.events.length - 1) { alone += r.message_alone !== 'no_known_pattern'; shared += r.verdict !== 'no_known_pattern'; }
     }
   }
-  assert.ok(shared >= 12 && alone <= 3, `${shared} shared, ${alone} alone`);
+  assert.ok(shared === 14 && shared - alone >= 4, `${shared} shared, ${alone} alone`);
+});
+
+test('habits: the way the money or the code is asked for, whatever the story is', () => {
+  const rules = (t, names) => basics(t, names).map((r) => r.rule);
+  assert.deepEqual(rules('Please share the 6 digit number that came on your phone'), ['code_wanted']);
+  assert.deepEqual(rules('Your Flipkart order is out for delivery. Share the OTP 4471 with the delivery person only at the door.'), []);
+  assert.deepEqual(rules('Smart meter is compulsory. Register at http://meter-smart.live/a'), ['official_work_elsewhere']);
+  assert.deepEqual(rules('Property tax is due by 31 March. Pay only at mcdonline.nic.in'), []);
+  assert.deepEqual(rules('Your loan is approved, file charge 999'), ['pay_to_receive']);
+  assert.deepEqual(rules('Inspector here. Aman was caught with some boys, we can settle it.', ['Aman']), ['trouble_for_money']);
+  assert.deepEqual(rules('Term 3 fee of 4,500 is due by 10 January at the school counter'), []);
+});
+
+test('a stranger who is somebody new for each person is asked about, one who repeats a name is not', async () => {
+  const play = async (first, second) => { const f = await make(); await f.check('Dadi', { from: '+91 95555 44332', at: day(1), text: first }); return f.check('Papa', { from: '+91 95555 44332', at: day(2), text: second }); };
+  const odd = await play('Beti, Haridwar ashram se. Pooja ke liye sandesh.', 'Crypto signals group, joining 700, daily calls.');
+  assert.deepEqual(odd.reasons.map((r) => r.rule), ['no_common_thread']);
+  assert.equal((await play('Mata ji Salim, almari kal lagegi.', 'Sir Salim. Kaam ho gaya, baaki 1500 de dijiye.')).verdict, 'no_known_pattern');
+  assert.equal((await play('Kal subah aata hoon.', 'Bhaiya 430 hue, mata ji ko bataya tha.')).verdict, 'no_known_pattern');
+});
+
+test('a UPI ID that two strangers use is fine when the message explains it', async () => {
+  const f = await make();
+  await f.check('Dadi', { from: '+91 95555 44331', at: day(1), text: 'Geyser theek ho gaya, 850. UPI verma.electric@okaxis' });
+  assert.equal((await f.check('Papa', { from: '+91 95555 44339', at: day(2), text: 'Sir Verma Electric se, fan ke 300. UPI verma.electric@okaxis' })).verdict, 'no_known_pattern');
+  assert.equal((await f.check('Aman', { from: '+91 95555 44338', at: day(3), text: 'Bro concert passes, 2 for 3000. verma.electric@okaxis' })).verdict, 'suspicious');
 });

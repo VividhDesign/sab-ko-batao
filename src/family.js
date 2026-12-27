@@ -3,9 +3,10 @@
 import { createHash } from 'node:crypto';
 import { analyze } from '../engine/analyze.js';
 import { identifiers, phoneId, readMessage, senderId } from './signals.js';
-import { decide, RANK } from './link.js';
+import { basics } from './basics.js';
+import { decide, RANK, worse } from './link.js';
 
-const VERSION = 'link-1';
+const VERSION = 'link-2';
 const SAY = { no_known_pattern: 'No known trick found. That does not mean it is safe.', suspicious: 'Be careful. Ask someone at home first.', scam_likely: 'This looks like a scam. Do not pay, tap or share a code.' };
 const CLAIM_WORDS = { bank: 'a bank', courier: 'a courier', telecom: 'a phone company', electricity: 'the electricity office', gas: 'a gas company', tv: 'a TV company', police: 'the police', school: 'a school or college', hospital: 'a hospital', charity: 'a charity', recruiter: 'a recruiter', buyer: 'a buyer', property: 'a property agent', tradesman: 'a tradesman', insurance: 'an insurance agent', society: 'the housing society', office: 'an office', pension: 'the pension office', water: 'the water board', land: 'a land office', loan: 'a lender', shop: 'a shopping app', toll: 'FASTag', tax: 'the tax office', club: 'a gym or club', tickets: 'a ticket seller', contest: 'a contest', matrimony: 'a marriage site', survey: 'a survey' };
 const ASK_WORDS = { money: 'money', code: 'a code', remote: 'control of the phone', form: 'a form on a link', personal: 'personal details' };
@@ -73,18 +74,20 @@ export class Family {
   async check(member, { text, from, at = new Date().toISOString() }) {
     if (!this.conv[member]) throw new Error(`${member} is not in this family`);
     const id = createHash('sha256').update([this.packName, member, from, at, text].join('\n')).digest('hex').slice(0, 12);
-    const seen = await this.reader.read({ text, from });
-    const rules = analyze(text);
+    const names = this.members.map((m) => m.name).filter((n) => n !== member);
+    const seen = await this.reader.read({ text, from, names });
+    const rules = analyze(text), habits = basics(text, names);
+    const alone = habits.reduce((v, h) => worse(v, h.verdict), rules.verdict);
     const clean = redact(text);
     // Only the redacted text goes on from here, so a code cannot reach the memory through a side field.
-    const now = { decision: id, member, at, from, engine: rules.verdict, ...seen, text: clean, amount: clean.includes(seen.amount) ? seen.amount : null };
+    const now = { decision: id, member, at, from, engine: alone, ...seen, text: clean, amount: clean.includes(seen.amount) ? seen.amount : null };
     const past = this.alone ? { records: [], lookups: [], context_tokens: 0 } : await this.recall(member, now, seen);
     const env = { family: this.members, contacts: this.contacts.map((c) => c.phone) };
     const d = decide(now, past.records, this.alone ? {} : env);
     const patterns = rules.patterns.map((p) => p.id);
     const result = {
-      id, member, from, at, verdict: d.verdict, message_alone: rules.verdict, from_memory: d.from_memory, scams: patterns,
-      reasons: [...rules.patterns.slice(0, 2).map((p) => ({ rule: 'known_script', verdict: rules.verdict, text: `Known scam: ${p.name?.en || p.id}.`, based_on: [] })), ...d.reasons],
+      id, member, from, at, verdict: d.verdict, message_alone: alone, from_memory: d.from_memory, scams: patterns,
+      reasons: [...rules.patterns.slice(0, 2).map((p) => ({ rule: 'known_script', verdict: rules.verdict, text: `Known scam: ${p.name?.en || p.id}.`, based_on: [] })), ...habits, ...d.reasons],
       call_first: d.call_first, say: SAY[d.verdict], context_tokens: past.context_tokens, tell: [],
     };
     if (this.alone) return result;
@@ -106,6 +109,7 @@ export class Family {
     const text = `${now.member} got a message from ${now.from || 'unknown'} on ${now.at.slice(0, 10)}.`
       + (claims.length ? ` It said it was ${CLAIM_WORDS[claims[0]] || claims[0].replace('other: ', '')}.` : '')
       + (asks.length ? ` It asked for ${asks.map((a) => ASK_WORDS[a]).join(' and ')}${asks.includes('personal') ? ' about the family' : ''}.` : '')
+      + (now.ids[0]?.startsWith('phone:') ? ` Sender number ${now.ids[0].slice(6)}.` : '')
       + (now.ids.length > 1 ? ` Also seen in it: ${now.ids.slice(1).map((i) => i.replace(/^\w+:/, '')).join(', ')}.` : '')
       + ` Verdict: ${result.verdict.replaceAll('_', ' ')}. Words: "${short(now.text, 280)}"`;
     const rec = { v: 1, kind: 'contact', decision: result.id, member: now.member, at: now.at, ids: now.ids, claims, brands: now.brands, asks, asked, engine: now.engine, verdict: result.verdict, text: short(now.text, 600) };

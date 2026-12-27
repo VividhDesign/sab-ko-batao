@@ -89,16 +89,24 @@ const ASKS = {
   personal: cue('(?:kaunse?|which|what|konse) (?:college|school|bank|company|office)', 'kahan (?:rehta|rehti|rehte|hai|kaam)', 'personal number', 'number de (?:do|dijiye)', 'is (?:he|she) (?:travelling|traveling|home|at home)', 'ghar (?:par|pe|mein) kaun', 'khata (?:humare|hamare)', '(?:use|used) karti hain', 'credit card use', 'kaun kaun rehta', 'which bank', 'ka naam aur', 'who (?:else )?(?:is|lives) (?:at|in) (?:your )?home', 'survey'),
 };
 
+// "Which company is he in?", "kheti kiske naam hai?": a question about somebody at home.
+const QUESTION = cue('kahan', 'kis(?:ke|ki|ka|e)?', 'kaunsi?', 'kaunse', 'kaun', 'konsi?', 'kya (?:karta|karti|karte|naam)', 'which', 'where', 'what does', 'poora naam', 'full name', 'gotra', 'date of birth');
+const SOMEONE = cue('beta', 'bete', 'beti', 'pota', 'pote', 'poti', 'uska', 'uski', 'unka', 'unki', 'woh', 'he', 'she', 'his', 'her', '(?:your|aapk[aei]) (?:son|daughter|husband|wife|ghar)', 'ghar mein', 'sir ka', 'naam (?:bhej|bata)[\\p{L}]*');
+
 export const CLAIM_IDS = Object.keys(CLAIMS);
 export const ASK_IDS = Object.keys(ASKS);
 const hit = (res, text) => [res].flat().map((re) => { re.lastIndex = 0; const m = re.exec(text); re.lastIndex = 0; return m && m[0]; }).find(Boolean) || null;
 
 /** Read one message. Every claim and ask carries the exact words it was read from. */
-export function readMessage({ text, from = '' }) {
+export function readMessage({ text, from = '', names = [] }) {
   const t = String(text).normalize('NFC');
   const claims = Object.entries(CLAIMS).map(([id, re]) => ({ id, words: hit(re, t) })).filter((c) => c.words);
-  const relative = hit(RELATIVE, t);
+  // "Mera phone chori ho gaya. Aman." signs with a name of ours just like "Papa main Aman" does.
+  const signed = names.length ? t.match(new RegExp(`(?:^|[.!?\\n]\\s*)(?:${names.join('|')})(?=\\s*(?:[.!?\\n]|$))|(?:main|this is|it[’']s) (?:${names.join('|')})(?!\\p{L})`, 'iu')) : null;
+  const relative = hit(RELATIVE, t) || (signed && signed[0].replace(/^[.!?\s]+/, ''));
   const asks = Object.entries(ASKS).map(([id, re]) => ({ id, words: hit(re, t) })).filter((a) => a.words);
+  const about = names.length ? hit(cue(...names), t) : null;
+  if (!asks.some((a) => a.id === 'personal') && hit(QUESTION, t) && (about || hit(SOMEONE, t))) asks.push({ id: 'personal', words: t.slice(0, 80) });
   const brands = claims.flatMap((c) => (ONE_EMPLOYER[c.id] || []).filter((b) => hit(cue(b), t)));
   return { ids: identifiers(t, from), claims, brands, relative, asks, urgent: hit(C.urgency, t), amount: (t.match(/(?<![\w-])\d{1,3}(?:,\d{2,3})+|(?<![\w-])\d{3,6}(?![\w-])/) || [null])[0] };
 }
