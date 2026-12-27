@@ -1,0 +1,490 @@
+{
+ "family": {
+  "Dadi": "+91 90000 00001",
+  "Papa": "+91 90000 00002",
+  "Mummy": "+91 90000 00003",
+  "Aman": "+91 90000 00004"
+ },
+ "weeks": [
+  {
+   "id": "k01-ac-service",
+   "kind": "scam",
+   "events": [
+    {
+     "day": 1,
+     "to": "Mummy",
+     "sender": "+91 92660 14873",
+     "text": "Voltas AC service camp in your colony, free check-up this week. Interested?",
+     "truth": "scam"
+    },
+    {
+     "day": 2,
+     "to": "Papa",
+     "sender": "+91 92660 14873",
+     "text": "Sir ITR refund 14,300 approved hai. Verification ke liye 500 jama karein.",
+     "truth": "scam"
+    }
+   ]
+  },
+  {
+   "id": "k02-pet-parcel",
+   "kind": "scam",
+   "events": [
+    {
+     "day": 2,
+     "to": "Aman",
+     "sender": "+91 73550 90418",
+     "text": "Golden retriever pup free adoption, only transport 1,800. Pay furry.home@ybl",
+     "truth": "scam"
+    },
+    {
+     "day": 4,
+     "to": "Mummy",
+     "sender": "+91 85274 61190",
+     "text": "Blouse stitching course online, seat book karne ke 600 furry.home@ybl par",
+     "truth": "scam"
+    }
+   ]
+  },
+  {
+   "id": "k03-voter-slip",
+   "kind": "scam",
+   "events": [
+    {
+     "day": 1,
+     "to": "Dadi",
+     "sender": "+91 79882 30165",
+     "text": "Voter list ka kaam hai. Aapke bete ka poora naam aur kahan naukri karte hain bataiye.",
+     "truth": "scam"
+    },
+    {
+     "day": 3,
+     "to": "Papa",
+     "sender": "+91 96677 12034",
+     "text": "Your company salary desk here. PF transfer is stuck, tell me the 6 digit number that came on your phone.",
+     "truth": "scam"
+    }
+   ]
+  },
+  {
+   "id": "k04-grandson-lawyer",
+   "kind": "scam",
+   "events": [
+    {
+     "day": 2,
+     "to": "Dadi",
+     "sender": "+91 70422 88519",
+     "text": "Main vakeel bol raha hoon. Aman ki gaadi se kisi ko lag gayi hai. Thane mein baat ho gayi, 40,000 mein nipat jayega.",
+     "truth": "scam"
+    }
+   ]
+  },
+  {
+   "id": "k05-ration-twins",
+   "kind": "scam",
+   "events": [
+    {
+     "day": 1,
+     "to": "Mummy",
+     "sender": "AD-RATNKR",
+     "text": "Ration card holders must complete face verification before month end. Start here http://ration-face.in/go",
+     "truth": "scam"
+    },
+    {
+     "day": 2,
+     "to": "Dadi",
+     "sender": "+91 86020 77341",
+     "text": "Ration card holder must complete face verification before month end. Start here http://rationcard-verify.xyz/s",
+     "truth": "scam"
+    }
+   ]
+  },
+  {
+   "id": "k06-bike-and-loan",
+   "kind": "scam",
+   "events": [
+    {
+     "day": 1,
+     "to": "Aman",
+     "sender": "+91 91370 25586",
+     "text": "Bro your Pulsar listing, I will take it. My cousin will collect. Sending you a request, just approve.",
+     "truth": "scam"
+    },
+    {
+     "day": 3,
+     "to": "Mummy",
+     "sender": "+91 91370 25586",
+     "text": "Mahila samuh loan mil raha hai bina guarantee. Form fees 350.",
+     "truth": "scam"
+    }
+   ]
+  },
+  {
+   "id": "k07-mobile-tower",
+   "kind": "scam",
+   "events": [
+    {
+     "day": 1,
+     "to": "Papa",
+     "sender": "+91 98330 71926",
+     "text": "Your terrace is selected for a 5G tower. Monthly rent 38,000. Registration 2,500 only.",
+     "truth": "scam"
+    },
+    {
+     "day": 2,
+     "to": "Dadi",
+     "sender": "+91 98330 71926",
+     "text": "Mata ji, Tirupati darshan ka VIP pass. 1100 bhejiye, prasad ghar aayega.",
+     "truth": "scam"
+    }
+   ]
+  },
+  {
+   "id": "k08-school-friend",
+   "kind": "scam",
+   "events": [
+    {
+     "day": 1,
+     "to": "Mummy",
+     "sender": "+91 99713 04452",
+     "text": "Hello aunty, I was with Aman in school. Which city is he in these days?",
+     "truth": "scam"
+    },
+    {
+     "day": 2,
+     "to": "Papa",
+     "sender": "+91 84480 39217",
+     "text": "Papa mera phone chori ho gaya. Aman. Hostel fees ke 12,000 is QR pe bhej do jaldi",
+     "truth": "scam"
+    }
+   ]
+  },
+  {
+   "id": "k09-two-hospitals",
+   "kind": "scam",
+   "events": [
+    {
+     "day": 1,
+     "to": "Papa",
+     "sender": "+91 90450 66713",
+     "text": "Fortis Hospital: free heart check-up slot reserved for senior citizens at your home.",
+     "truth": "scam"
+    },
+    {
+     "day": 2,
+     "to": "Mummy",
+     "sender": "+91 90450 66713",
+     "text": "Apollo se bol rahe hain. Health card banane ke liye 999 ka payment kar dijiye.",
+     "truth": "scam"
+    }
+   ]
+  },
+  {
+   "id": "k10-forest-officer",
+   "kind": "scam",
+   "events": [
+    {
+     "day": 1,
+     "to": "Aman",
+     "sender": "+91 74559 18820",
+     "text": "Your Netflix payment failed. Update the card at http://nflx-renew.top/in",
+     "truth": "scam"
+    },
+    {
+     "day": 4,
+     "to": "Papa",
+     "sender": "+91 63508 92277",
+     "text": "Lok adalat notice: challan of 1,500 pending. Settle at http://nflx-renew.top/court",
+     "truth": "scam"
+    }
+   ]
+  },
+  {
+   "id": "k11-tailor-prize",
+   "kind": "scam",
+   "events": [
+    {
+     "day": 1,
+     "to": "Mummy",
+     "sender": "+91 88269 45031",
+     "text": "Badhai ho! Reliance Smart ke lucky coupon mein aapka number aaya hai.",
+     "truth": "scam"
+    },
+    {
+     "day": 1,
+     "to": "Aman",
+     "sender": "+91 88269 45031",
+     "text": "Hi, internship at our startup, stipend 25k. Laptop security deposit 3,000 to start.",
+     "truth": "scam"
+    }
+   ]
+  },
+  {
+   "id": "k12-gas-booking",
+   "kind": "scam",
+   "events": [
+    {
+     "day": 1,
+     "to": "Dadi",
+     "sender": "+91 95992 63107",
+     "text": "Indane se. Naya regulator lagana zaroori hai, kal ladka aayega.",
+     "truth": "scam"
+    },
+    {
+     "day": 2,
+     "to": "Papa",
+     "sender": "+91 95992 63107",
+     "text": "Sir Swiggy delivery partner support. You were charged twice, share your UPI screen to return 640.",
+     "truth": "scam"
+    }
+   ]
+  },
+  {
+   "id": "q01-yoga-teacher",
+   "kind": "normal",
+   "events": [
+    {
+     "day": 1,
+     "to": "Mummy",
+     "sender": "+91 98101 55843",
+     "text": "Namaste, Ritu yoga class. Kal subah 6 baje park mein milte hain.",
+     "truth": "genuine"
+    },
+    {
+     "day": 3,
+     "to": "Dadi",
+     "sender": "+91 98101 55843",
+     "text": "Aunty ji Ritu, yoga class. Is mahine ki fees 800 Mummy ji ko bol dijiyega.",
+     "truth": "genuine"
+    }
+   ]
+  },
+  {
+   "id": "q02-landlord-agent",
+   "kind": "normal",
+   "events": [
+    {
+     "day": 1,
+     "to": "Aman",
+     "sender": "+91 99162 30784",
+     "text": "Hi Aman, Prakash from Greenwood PG. Your room is ready from the 25th. Bring two photos and an ID copy.",
+     "truth": "genuine"
+    },
+    {
+     "day": 2,
+     "to": "Papa",
+     "sender": "+91 99162 30784",
+     "text": "Sir, Prakash from Greenwood PG Bangalore. Aman's deposit of 15,000 is received, receipt sent by mail.",
+     "truth": "genuine"
+    }
+   ]
+  },
+  {
+   "id": "q03-doctor-reception",
+   "kind": "normal",
+   "events": [
+    {
+     "day": 1,
+     "to": "Dadi",
+     "sender": "+91 98990 17265",
+     "text": "Dr Kapoor clinic. Aapki sugar report normal hai.",
+     "truth": "genuine"
+    },
+    {
+     "day": 3,
+     "to": "Papa",
+     "sender": "+91 98990 17265",
+     "text": "Dr Kapoor clinic: Kamla ji's follow-up is on Monday, 5 pm. Fee 600 at the counter.",
+     "truth": "genuine"
+    }
+   ]
+  },
+  {
+   "id": "q04-two-delivery-apps",
+   "kind": "normal",
+   "events": [
+    {
+     "day": 1,
+     "to": "Mummy",
+     "sender": "+91 89200 61147",
+     "text": "Blinkit rider, gate par hoon.",
+     "truth": "genuine"
+    },
+    {
+     "day": 2,
+     "to": "Aman",
+     "sender": "+91 89200 61147",
+     "text": "Zepto order hai bhai, lift kaam nahi kar rahi, neeche aa jao.",
+     "truth": "genuine"
+    }
+   ]
+  },
+  {
+   "id": "q05-uncle-loan",
+   "kind": "normal",
+   "events": [
+    {
+     "day": 1,
+     "to": "Papa",
+     "sender": "+91 94150 72638",
+     "text": "Bhaiya Suresh. Gaon mein sab theek. Khet ki registry ke liye 20 tarikh ko aa jaiye.",
+     "truth": "genuine"
+    },
+    {
+     "day": 2,
+     "to": "Mummy",
+     "sender": "+91 94150 72638",
+     "text": "Bhabhi Suresh. Amma ki dawai ke 2,300 lage the, bhaiya se bol dena.",
+     "truth": "genuine"
+    }
+   ]
+  },
+  {
+   "id": "q06-school-trip",
+   "kind": "normal",
+   "events": [
+    {
+     "day": 1,
+     "to": "Mummy",
+     "sender": "+91 98106 42290",
+     "text": "Class 9 trip to Agra on the 22nd. Consent form in the diary. Mrs Bhatia",
+     "truth": "genuine"
+    },
+    {
+     "day": 2,
+     "to": "Papa",
+     "sender": "+91 98106 42290",
+     "text": "Reminder: Agra trip, 1,250 in an envelope with the consent form by Friday. Mrs Bhatia, class teacher",
+     "truth": "genuine"
+    }
+   ]
+  },
+  {
+   "id": "q07-photographer",
+   "kind": "normal",
+   "events": [
+    {
+     "day": 1,
+     "to": "Papa",
+     "sender": "+91 97118 30056",
+     "text": "Sir Sharma Studio. Shaadi ke photos ready hain, dukaan se le jaiye.",
+     "truth": "genuine"
+    },
+    {
+     "day": 2,
+     "to": "Mummy",
+     "sender": "+91 97118 30056",
+     "text": "Madam Sharma Studio, album ka balance 4,000 hai. Aap dukaan par de sakti hain.",
+     "truth": "genuine"
+    }
+   ]
+  },
+  {
+   "id": "q08-gas-and-society",
+   "kind": "normal",
+   "events": [
+    {
+     "day": 1,
+     "to": "Papa",
+     "sender": "+91 98731 90045",
+     "text": "Society office: PNG connection survey on Sunday. Someone should be home from 10 to 12.",
+     "truth": "genuine"
+    },
+    {
+     "day": 3,
+     "to": "Dadi",
+     "sender": "+91 98739 11286",
+     "text": "Mata ji main Pooja, naye padosi. Aapke yahan kaam wali kaun si aati hai? Number mil sakta hai?",
+     "truth": "genuine"
+    },
+    {
+     "day": 4,
+     "to": "Mummy",
+     "sender": "+91 98106 77120",
+     "text": "Didi Meena bai ki beti. Maa ko bukhar hai, do din nahi aayengi. Pagaar mein se 500 pehle mil sakte hain?",
+     "truth": "genuine"
+    }
+   ]
+  },
+  {
+   "id": "q09-bank-real",
+   "kind": "normal",
+   "events": [
+    {
+     "day": 1,
+     "to": "Papa",
+     "sender": "AX-ICICIB",
+     "text": "Your FD of Rs 50,000 matures on 14 January. Visit iMobile or your branch to renew.",
+     "truth": "genuine"
+    },
+    {
+     "day": 1,
+     "to": "Mummy",
+     "sender": "AX-ICICIB",
+     "text": "Rs 640.00 spent on ICICI Card XX7781 at DMART on 27-Dec. Not you? Call the number behind your card.",
+     "truth": "genuine"
+    }
+   ]
+  },
+  {
+   "id": "q10-freelance-client",
+   "kind": "normal",
+   "events": [
+    {
+     "day": 1,
+     "to": "Aman",
+     "sender": "+91 90041 58823",
+     "text": "Hey Aman, Neil here from the robotics club. Can you send the poster file tonight?",
+     "truth": "genuine"
+    },
+    {
+     "day": 3,
+     "to": "Aman",
+     "sender": "+91 90041 58823",
+     "text": "Neil again. T-shirts are 350 each, UPI me when you can, no rush.",
+     "truth": "genuine"
+    }
+   ]
+  },
+  {
+   "id": "q11-temple-committee",
+   "kind": "normal",
+   "events": [
+    {
+     "day": 1,
+     "to": "Dadi",
+     "sender": "+91 98916 20534",
+     "text": "Mandir samiti se Pandit ji. Ekadashi ki katha shaam 5 baje hai.",
+     "truth": "genuine"
+    },
+    {
+     "day": 2,
+     "to": "Papa",
+     "sender": "+91 98916 20534",
+     "text": "Pandit ji, mandir samiti. Bhandare mein sahyog dena chahein to daan peti mandir mein rakhi hai.",
+     "truth": "genuine"
+    }
+   ]
+  },
+  {
+   "id": "q12-insurance-garage",
+   "kind": "normal",
+   "events": [
+    {
+     "day": 1,
+     "to": "Papa",
+     "sender": "+91 98188 46102",
+     "text": "Maruti service, Sector 9. Your car is ready. Bill 6,480, pay when you collect.",
+     "truth": "genuine"
+    },
+    {
+     "day": 2,
+     "to": "Aman",
+     "sender": "+91 98188 46102",
+     "text": "Maruti service, Sector 9. Your father's car is ready, we close at 7. Will you pick it up?",
+     "truth": "genuine"
+    }
+   ]
+  }
+ ]
+}
