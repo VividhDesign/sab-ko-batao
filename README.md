@@ -14,6 +14,14 @@ The family in the demo: Dadi (grandmother), Papa (father), Mummy (mother) and Am
 
 **Try it in your browser:** https://vividhdesign.github.io/sab-ko-batao/ (same rules and same page, on a small practice memory that stays in your browser; the real app keeps its memory in Meko, as below).
 
+## What is different here
+
+Shared-memory fraud agents usually guard an institution: a login agent, a payments agent and a support agent watch one customer's account. Here the agents belong to **the people the scammer is trying**, who sit in different rooms with different phones, and there is no account and no transaction to look at yet.
+
+- **It compares stories, not transactions.** The strongest signal is that one number was a bank on Monday and a courier on Tuesday. Neither message has to look like a scam.
+- **It protects backwards too.** The second person's verdict also warns the first, who thought nothing had happened.
+- **It clears people as well as catching them.** A courier who tells two of you the same story passes, and a person's "this is genuine" is remembered.
+
 ## What it catches that one agent cannot
 
 | Rule | Example |
@@ -110,6 +118,8 @@ src/      signals.js reads, link.js decides, family.js talks to Meko, meko.js is
 web/      the demo page          mcp/   the MCP server
 bench/    the made-up weeks      test/  the tests
 ```
+
+**Credits.** Meko by YugabyteDB. The real messages in the test come from [scam-ham-india](https://huggingface.co/datasets/carnageiron/scam-ham-india) (Apache 2.0) with labels from [ScamShield](https://github.com/AradhayVij/ScamShield); neither is copied into this repository. The single-message rules in `engine/` are from my earlier project, [Pehle Poocho](https://github.com/VividhDesign/pehle-poocho-agent). Everything else was written for this project.
 
 If you are in India and lost money, call **1930**, the cyber crime helpline, now. The sooner you call, the better the chance to freeze it.
 
