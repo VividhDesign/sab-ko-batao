@@ -2,19 +2,22 @@ const $ = (id) => document.getElementById(id);
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
 const TITLE = { no_known_pattern: 'No known trick found', suspicious: 'Be careful', scam_likely: 'Looks like a scam' };
 
+// Who each name is, for readers outside India.
+const ROLE = { Dadi: 'grandmother', Papa: 'father', Mummy: 'mother', Aman: 'son' };
+// Each message: who gets it, the sender's number, the English text, and the text as it is written in India.
 const STORIES = [
   { name: 'One number, two stories', events: [
-    ['Dadi', '+91 98111 20345', 'Namaste mata ji, SBI branch se Rajesh bol raha hoon. Aapka khata humare yahan hai na?'],
-    ['Papa', '+91 98111 20345', 'Sir, Blue Dart courier here. Parcel for your mother is at the depot. Please pay 45 to update the address.']] },
+    ['Dadi', '+91 00111 20345', 'Hello madam, this is Rajesh from the bank. Your account is at our branch, right?', 'Namaste mata ji, bank se Rajesh bol raha hoon. Aapka khata humare yahan hai na?'],
+    ['Papa', '+91 00111 20345', 'Hello sir, courier here. A parcel for your mother is at our depot. Please pay 45 rupees to update the address.', 'Sir, courier se bol raha hoon. Aapki mata ji ka parcel depot mein hai. Address update ke liye 45 rupaye bhej dijiye.']] },
   { name: 'A stranger asks, then an emergency', events: [
-    ['Dadi', '+91 93550 66120', 'Mata ji, school survey hai. Aapka pota kaunse college mein padhta hai aur kahan rehta hai?'],
-    ['Papa', '+91 82100 45566', 'Sir main Aman ke college se bol raha hoon. Aman ki tabiyat theek nahi hai, 15000 is number par bhej dijiye.']] },
-  { name: 'Two strangers, one UPI ID', events: [
-    ['Aman', '+91 97200 11876', 'Your electricity will be cut tonight as last bill is not updated. Call officer 97200 11876. Pay to bijli.help@okaxis'],
-    ['Mummy', '+91 88002 77123', 'Madam, painting work ka advance 1200 bhej dijiye, kal se kaam shuru. UPI: bijli.help@okaxis']] },
+    ['Dadi', '+91 00350 66120', 'Hello madam, we are doing a school survey. Which college does your grandson study in, and where does he live?', 'Mata ji, school survey hai. Aapka pota kaunse college mein padhta hai aur kahan rehta hai?'],
+    ['Papa', '+91 00210 45566', 'Sir, I am calling from Aman\'s college. Aman is not well. Please send 15,000 rupees to this number.', 'Sir main Aman ke college se bol raha hoon. Aman ki tabiyat theek nahi hai, 15000 is number par bhej dijiye.']] },
+  { name: 'Two strangers, one payment address', events: [
+    ['Aman', '+91 98765 43210', 'Your electricity will be cut tonight because the last bill is not updated. Call the officer on 98765 43210. Pay to power.help@okaxis', 'Aaj raat aapki bijli kat jayegi, last bill update nahi hai. Officer ko call karein 98765 43210. Payment power.help@okaxis par bhejein'],
+    ['Mummy', '+91 00802 77123', 'Madam, please send 1,200 rupees in advance for the painting work. We start tomorrow. Pay to power.help@okaxis', 'Madam, painting work ka advance 1200 bhej dijiye, kal se kaam shuru. UPI: power.help@okaxis']] },
   { name: 'An honest courier (should pass)', events: [
-    ['Mummy', '+91 98200 33451', 'Hello ma\'am, Delhivery. I am at your gate with a parcel, cash 349.'],
-    ['Papa', '+91 98200 33451', 'Sir, Delhivery here. Madam is not picking up, parcel for your address, cash 349. Shall I leave it with the guard?']] },
+    ['Mummy', '+91 00820 33451', 'Hello madam, Speedline courier. I am at your gate with a parcel. You pay 349 in cash.', 'Madam, Speedline courier. Parcel lekar gate par hoon, 349 cash dena hai.'],
+    ['Papa', '+91 00820 33451', 'Sir, Speedline courier here. Madam is not picking up. There is a parcel for your address, 349 in cash. Shall I leave it with the guard?', 'Sir, Speedline courier. Madam phone nahi utha rahi. Aapke address ka parcel hai, 349 cash. Guard ke paas chhod doon?']] },
 ];
 let decisions = [], members = [], day = 0;
 
@@ -43,7 +46,7 @@ function about(a) {
 function draw() {
   $('phones').replaceChildren(...members.map((name) => {
     const p = el('section', 'phone'), h = el('h2', '', name);
-    h.append(el('small', '', 'own agent')); p.append(h);
+    h.append(el('small', '', ROLE[name] || 'own agent')); p.append(h);
     const mine = decisions.filter((d) => d.member === name);
     if (!mine.length) p.append(el('p', 'empty', 'No messages yet.'));
     for (const d of mine) p.append(bubble(d));
@@ -107,8 +110,8 @@ async function deliver(member, from, text, at) { decisions.push(await api('check
 $('play').onclick = async () => {
   $('play').disabled = true;
   try {
-    for (const [m, f, t] of STORIES[$('story').value].events) {
-      await deliver(m, f, t, new Date(Date.now() - (6 - day++) * 86400e3).toISOString()); await new Promise((r) => setTimeout(r, 900));
+    for (const [m, f, english, asWritten] of STORIES[$('story').value].events) {
+      await deliver(m, f, $('words').value === 'en' ? english : asWritten, new Date(Date.now() - (6 - day++) * 86400e3).toISOString()); await new Promise((r) => setTimeout(r, 900));
     }
   } catch {} finally { $('play').disabled = false; }
 };

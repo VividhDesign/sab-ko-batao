@@ -2,7 +2,7 @@
 import { analyze } from '../engine/analyze.js';
 import { Family } from './family.js';
 
-const MEMBERS = { Dadi: '+91 90000 00001', Papa: '+91 90000 00002', Mummy: '+91 90000 00003', Aman: '+91 90000 00004' };
+const MEMBERS = { Dadi: '+91 00000 00001', Papa: '+91 00000 00002', Mummy: '+91 00000 00003', Aman: '+91 00000 00004' };
 
 /** :param meko: a Meko client. :param memory: 'meko' or 'practice', shown on the page. :param reader: a model reader, or null for word lists. */
 export function makeRoutes({ meko, memory, reader = null }) {

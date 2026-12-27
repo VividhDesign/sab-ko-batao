@@ -69,3 +69,4 @@ dialog::backdrop { background: #0b1a2766; }
   .about { text-align: left; } .switch { margin-left: 0; }
 }
 @media (max-width: 620px) { .phones, .try form { grid-template-columns: 1fr; } .phone { min-height: 0; } #wires { display: none; } }
+.names { margin: 22px 0 0; color: var(--muted); font-size: .85rem; max-width: 90ch; }

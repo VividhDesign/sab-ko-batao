@@ -180,7 +180,7 @@ export class Family {
   async evidence(decision) {
     const chain = await this.why(decision);
     if (!chain.length) throw new Error('no such decision');
-    const md = [`# Scam report`, '', `Made from the family's own records. Check every line before you file it at cybercrime.gov.in or tell it to 1930.`, '',
+    const md = [`# Scam report`, '', `Made from the family's own records. Check every line before you file it at cybercrime.gov.in, or tell it to 1930, India's helpline for cyber crime.`, '',
       ...chain.slice().sort((a, b) => a.at.localeCompare(b.at)).flatMap((c) => [`## ${c.at.replace('T', ' ').slice(0, 16)} to ${c.member}`, '', `- Sender: ${c.from}`, `- Verdict then: ${c.verdict.replaceAll('_', ' ')}`, ...c.reasons.map((r) => `- ${r.text}`), '', `> ${c.text}`, ''])].join('\n');
     const f = await this.meko.call('artifact_put', { ...this.base(chain[0].member), filename: `scam-report-${decision}.md`, content_type: 'text/markdown', content_base64: btoa(String.fromCharCode(...new TextEncoder().encode(md))) });
     return { ...f, markdown: md };
