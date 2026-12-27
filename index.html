@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" data-local>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <title>Sab Ko Batao: tell everyone at home</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23143a5a'/%3E%3Cpath d='M7 13h5l8-5v16l-8-5H7z' fill='%23ffd166'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <header>
+    <div>
+      <h1><span lang="hi">सब को बताओ</span> Sab Ko Batao</h1>
+      <p><b>“Tell everyone at home”, in Hindi.</b> A scammer tries the whole family. When one agent hears it, all of them know.</p>
+    </div>
+    <p id="about" class="about" role="status"></p>
+  </header>
+
+  <div class="controls" role="group" aria-label="Play a week">
+    <label for="story">Play a week</label>
+    <select id="story"></select>
+    <label for="words">in</label>
+    <select id="words"><option value="en">English</option><option value="hi">Hinglish (original)</option></select>
+    <button id="play" class="primary">Play</button>
+    <button id="reset">New family</button>
+    <label class="switch"><input type="checkbox" id="alone"> Show what each agent would say alone</label>
+  </div>
+  <p id="error" class="error" role="alert" hidden></p>
+
+  <main>
+    <section id="phones" class="phones" aria-label="Phones at home"></section>
+    <svg id="wires" aria-hidden="true"></svg>
+  </main>
+
+  <section class="try" aria-labelledby="try-title">
+    <h2 id="try-title">Send your own message</h2>
+    <form id="send">
+      <label>To <select id="to"></select></label>
+      <label>From <input id="from" value="+91 00111 20345" autocomplete="off"></label>
+      <label class="wide">Message <textarea id="text" rows="2" maxlength="5000"></textarea></label>
+      <button class="primary">Send</button>
+    </form>
+  </section>
+
+  <p class="names">Dadi is the grandmother, Papa the father, Mummy the mother and Aman the son. An address like name@okaxis is a UPI ID, used in India to pay by phone. All messages and names here are made up, and the numbers are not real ones.</p>
+
+  <dialog id="why" aria-labelledby="why-title">
+    <button id="close" class="close" aria-label="Close">×</button>
+    <h2 id="why-title">Why did the agent say that?</h2>
+    <div id="chain"></div>
+  </dialog>
+  <p id="toast" class="toast" role="status" aria-live="polite"></p>
+</body>
+</html>
