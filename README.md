@@ -8,6 +8,8 @@ Sab Ko Batao gives every family member an agent, and gives the agents one shared
 
 ![Two harmless messages, connected](docs/screen.png)
 
+**Try it in your browser:** https://vividhdesign.github.io/sab-ko-batao/ (same rules and same page, on a small practice memory that stays in your browser; the real app keeps its memory in Meko, as below).
+
 ## What it catches that one agent cannot
 
 | Rule | Example |

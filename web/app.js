@@ -18,7 +18,11 @@ const STORIES = [
 ];
 let decisions = [], members = [], day = 0;
 
+// The online demo has no server: the page answers its own calls (see local.js).
+const local = 'local' in document.documentElement.dataset ? await import('./local.js') : null;
+
 async function api(path, body) {
+  if (local) return local.call(path, body);
   const res = await fetch('/api/' + path, body ? { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) } : {});
   const j = await res.json();
   $('error').hidden = res.ok;
@@ -31,6 +35,7 @@ function about(a) {
   members = a.members;
   const n = $('about'); n.replaceChildren(); n.classList.toggle('practice', a.memory !== 'meko');
   if (a.memory === 'meko') n.append('Shared memory: ', el('b', '', 'Meko'), `, datapack ${a.pack}`, el('br'), `Messages read by: ${a.reader}`);
+  else if (a.memory === 'online') { const l = el('a', '', 'The real app runs on Meko'); l.href = 'https://github.com/VividhDesign/sab-ko-batao#readme'; n.append('Online demo, on a practice memory in your browser.', el('br'), l, '. Nothing you type here is sent anywhere.'); }
   else n.append('Practice memory, not Meko. Start Meko and run without --practice.');
   $('to').replaceChildren(...members.map((m) => new Option(m, m)));
 }

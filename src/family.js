@@ -1,9 +1,9 @@
 // One family on one Meko datapack. Each member's agent checks its own messages, and what one
 // agent learns, every other agent can find. Nothing is kept here: Meko holds it all.
-import { createHash } from 'node:crypto';
 import { analyze } from '../engine/analyze.js';
 import { identifiers, phoneId, readMessage, senderId } from './signals.js';
 import { basics } from './basics.js';
+import { sha256 } from './sha256.js';
 import { decide, RANK, worse } from './link.js';
 
 const VERSION = 'link-2';
@@ -73,7 +73,7 @@ export class Family {
   /** Check one message that reached one member. :return: the decision, also stored in Meko as its trace. */
   async check(member, { text, from, at = new Date().toISOString() }) {
     if (!this.conv[member]) throw new Error(`${member} is not in this family`);
-    const id = createHash('sha256').update([this.packName, member, from, at, text].join('\n')).digest('hex').slice(0, 12);
+    const id = sha256([this.packName, member, from, at, text].join('\n')).slice(0, 12);
     const names = this.members.map((m) => m.name).filter((n) => n !== member);
     const seen = await this.reader.read({ text, from, names });
     const rules = analyze(text), habits = basics(text, names);
@@ -182,7 +182,7 @@ export class Family {
     if (!chain.length) throw new Error('no such decision');
     const md = [`# Scam report`, '', `Made from the family's own records. Check every line before you file it at cybercrime.gov.in or tell it to 1930.`, '',
       ...chain.slice().sort((a, b) => a.at.localeCompare(b.at)).flatMap((c) => [`## ${c.at.replace('T', ' ').slice(0, 16)} to ${c.member}`, '', `- Sender: ${c.from}`, `- Verdict then: ${c.verdict.replaceAll('_', ' ')}`, ...c.reasons.map((r) => `- ${r.text}`), '', `> ${c.text}`, ''])].join('\n');
-    const f = await this.meko.call('artifact_put', { ...this.base(chain[0].member), filename: `scam-report-${decision}.md`, content_type: 'text/markdown', content_base64: Buffer.from(md).toString('base64') });
+    const f = await this.meko.call('artifact_put', { ...this.base(chain[0].member), filename: `scam-report-${decision}.md`, content_type: 'text/markdown', content_base64: btoa(String.fromCharCode(...new TextEncoder().encode(md))) });
     return { ...f, markdown: md };
   }
 }
